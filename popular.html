@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BookVerse | Popular</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Crimson+Pro:wght@300;400;500&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #f5f0ff;
+  --card: #faf7ff;
+  --ink: #1a1030;
+  --purple: #6b3fa0;
+  --purple-dark: #52237d;
+  --lavender: #a78bdc;
+  --muted: #7a5fa8;
+  --line: #cdb8f0;
+  --soft: #ebe3fa;
+}
+
+html, body { overflow-y: scroll; scrollbar-width: none; -ms-overflow-style: none; }
+body::-webkit-scrollbar { display: none; }
+
+body {
+  margin: 0;
+  font-family: 'Crimson Pro', serif;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse at 15% 40%, rgba(167,139,220,0.13) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 10%, rgba(107,63,160,0.09) 0%, transparent 50%);
+  color: var(--ink);
+}
+
+/* HEADER */
+.top-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 48px;
+  background: var(--purple);
+  box-shadow: 0 2px 16px rgba(107,63,160,0.18);
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: white;
+}
+
+nav { background: transparent; }
+nav a {
+  color: rgba(255,255,255,0.88);
+  margin-left: 24px;
+  font-family: 'Crimson Pro', serif;
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+nav a:hover { color: #e0ccff; }
+
+/* SECTIONS */
+section {
+  background: var(--card);
+  padding: 32px 36px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  max-width: 1200px;
+  margin: 32px auto;
+  box-shadow: 0 4px 24px rgba(107,63,160,0.07);
+}
+
+section h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  color: var(--purple);
+  margin-bottom: 22px;
+  letter-spacing: 0.03em;
+}
+
+/* BOOKS ROW */
+.books-row {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+  padding-bottom: 8px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.books-row::-webkit-scrollbar { display: none; }
+
+/* BOOK CARD */
+.book {
+  flex: 0 0 180px;
+  width: 180px;
+  padding: 16px 14px;
+  background: var(--bg);
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  white-space: normal;
+  position: relative;
+}
+
+.book:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(107,63,160,0.18);
+  border-color: var(--lavender);
+}
+
+.book img {
+  width: 130px;
+  height: 195px;
+  object-fit: cover;
+  display: block;
+  margin: 0 auto;
+  border-radius: 6px;
+}
+
+.book h4 {
+  margin: 12px 0 5px;
+  font-family: 'Crimson Pro', serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.book p {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+</style>
+</head>
+<body>
+
+<header class="top-header">
+  <div class="logo">BookVerse</div>
+  <nav>
+    <a href="index.html">Login</a>
+    <a href="genres.html">Genres</a>
+    <a href="Series.html">Series</a>
+    <a href="popular.html">Popular</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<!-- BEST SELLERS -->
+<section>
+  <h2>🔥 Best Sellers</h2>
+  <div class="books-row">
+     <div class="book">
+      <img src="https://m.media-amazon.com/images/I/81vbLC24l0L._SY522_.jpg">
+      <h4>BTS is Back</h4>
+      <p>Conde Nast</p>
+    </div>
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/71g2ednj0JL._SY522_.jpg">
+      <h4>Atomic Habits</h4><p>James Clear</p>
+    </div>
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/71zpck45b2L._SY522_.jpg">
+      <h4>Can we strangers again?</h4>
+      <p>Shrijeet Shandilya</p>
+    </div>
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/814RhA2+2GL._SY522_.jpg">
+      <h4>A Touch of Eternity</h4>
+      <p>Durjoy,datta</p>
+    </div>
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/91fDvMK+aEL._SY522_.jpg">
+      <h4>Pride and Prejudice</h4>
+      <p>Jane Austen</p>
+    </div>
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/71xxddxprOL._SL1250_.jpg">
+      <h4>Days at the Morisaki Bookshop</h4>
+      <p>Satoshi Yagisawa</p>
+    </div>
+    <div class="book">
+        <img src="https://m.media-amazon.com/images/I/71qR+kG+43L._SY522_.jpg">
+        <h4>Metamorphosis</h4>
+        <p>Franz Kafka</p>
+        </div>
+    <div class="book">
+        <img src="https://m.media-amazon.com/images/I/91saO95VziL._SY522_.jpg">
+        <h4>God of Small Things</h4>
+        <p>Arundhati Roy</p>
+        </div>
+    <div class="book">
+        <img src="https://m.media-amazon.com/images/I/61TJkUouMWL._SY522_.jpg">
+        <h4>The Bell Jar</h4>
+        <p>Sylvia Plath</p>
+        </div>
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/81l3rZK4lnL._SY522_.jpg">
+      <h4>Ikigai</h4>
+      <p>Héctor García Francesc Miralles</p>
+    </div>
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/713jIoMO3UL._SY522_.jpg">
+      <h4>Sapiens</h4><p>Yuval Noah Harari</p>
+    </div>
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/81WojUxbbFL._SY522_.jpg">
+      <h4>Educated</h4><p>Tara Westover</p>
+    </div>
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/71bt4+-9YfL._SY522_.jpg">
+      <h4>A Court of Thorns and Roses</h4><p>Sarah J. Maas</p>
+    </div>
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/5177eLEs+YL._SY445_SX342_FMwebp_.jpg">
+      <h4>The Silent Patient</h4><p>Alex Michaelides</p>
+    </div>
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/617lxveUjYL._SY522_.jpg">
+      <h4>The Alchemist</h4><p>Paulo Coelho</p>
+    </div>
+  </div>
+</section>
+
+<!-- MOST READ THIS WEEK -->
+<section>
+  <h2>📖 Most Read This Week</h2>
+  <div class="books-row">
+    <div class="book">
+    <img src="https://m.media-amazon.com/images/I/817HkQzwK8L._SY522_.jpg">
+    <h4>The Hating Game</h4>
+    <p>Sally Thorne</p>
+  </div>
+  <div class="book">
+    <img src="https://m.media-amazon.com/images/I/51zzd8i2EqL._SY445_SX342_QL70_FMwebp_.jpg">
+    <h4>The Night We Lost Him</h4>
+    <p>Laura Dave</p>
+  </div>
+  <div class="book">
+    <img src="https://m.media-amazon.com/images/I/71MNx0LcHGL._SY522_.jpg">
+    <h4>One Last Stop</h4>
+    <p>Casey McQuiston</p>
+  </div>
+  <div class="book">
+    <img src="https://m.media-amazon.com/images/I/41gUh0-LfjL._SY445_SX342_FMwebp_.jpg">
+    <h4>The Defender</h4>
+    <p>Ana Huang</p>
+  </div>
+  <div class="book">
+    <img src="https://m.media-amazon.com/images/I/817tHNcyAgL._SY522_.jpg">
+    <h4>The Fault in our Stars</h4>
+    <p>John Green</p>
+  </div>
+  <div class="book">
+    <img src="https://m.media-amazon.com/images/I/71YdsKNLPAL._SY522_.jpg">
+    <h4>People We Meet on Vacation</h4>
+    <p>Emily Henry</p>
+  </div>
+  <div class="book">
+    <img src="https://m.media-amazon.com/images/I/41eHD79yHNL._SY445_SX342_FMwebp_.jpg">
+    <h4>Red, White & Royal Blue</h4>
+    <p>Casey McQuiston</p>
+  </div>
+
+  </div>
+</section>
+
+<!-- MOST LOVED ON BOOKVERSE -->
+<section>
+  <h2>💜 Most Searched on BookVerse</h2>
+  <div class="books-row">
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/61LlqRJoDiL._AC_UY436_FMwebp_QL65_.jpg">
+      <h4>Regretting You</h4><p>Collen Hoover</p>
+    </div>
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/813vbZyHdlL._AC_UY436_FMwebp_QL65_.jpg">
+      <h4>Lights out</h4><p>Navessa Allen</p>
+    </div>
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/715FGycDEZL._AC_UY436_FMwebp_QL65_.jpg">
+      <h4>The Summer I turned Pretty</h4><p>HJenny Han</p>
+    </div>
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/91QQu3SGAWL._AC_UY436_FMwebp_QL65_.jpg">
+      <h4>It</h4><p>Stephan King</p>
+    </div>
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/81NmSkwhq+L._SY522_.jpg">
+      <h4>Animal Farm</h4><p>George Orwell</p>
+    </div>
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/71wWCxSYxAL._AC_UY436_FMwebp_QL65_.jpg">
+     <h4>The Witcher</h4><p>Andrzej Sapkowski</p>
+    </div>
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/914NH5+a1NL._AC_UY436_FMwebp_QL65_.jpg">
+      <h4>Game of Thrones</h4><p>George R.R Martin</p>
+    </div>
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/81l3rZK4lnL._SY522_.jpg">
+      <h4>Ikigai</h4><p>Héctor García</p>
+    </div>
+  </div>
+</section>
+
+<!-- CLASSIC FAVOURITES -->
+<section>
+  <h2>🕰️ Classic Favourites</h2>
+  <div class="books-row">
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/91fDvMK+aEL._SY522_.jpg">
+      <h4>Pride and Prejudice</h4><p>Jane Austen</p>
+    </div>
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/81gepf1eMqL._SY522_.jpg">
+      <h4>To Kill a Mockingbird</h4><p>Harper Lee</p>
+    </div>
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/81fcLJo+FNL._AC_UY436_FMwebp_QL65_.jpg">
+      <h4>1984</h4><p>George Orwell</p>
+    </div>
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/61M7Lpj2MRL._SY522_.jpg">
+      <h4>A Thousand Splendid Suns</h4><p>Khaled Hosseini</p>
+    </div>
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/617lxveUjYL._SY522_.jpg">
+      <h4>The Alchemist</h4><p>Paulo Coelho</p>
+    </div>
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/91RQyYUPHlL._SY522_.jpg">
+      <h4>Matilda</h4><p>Roald Dahl</p>
+    </div>
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/41IeBoxyqkL._AC_UY436_FMwebp_QL65_.jpg">
+      <h4>The Great Gatsby</h4><p>F. Scott Fitzgerald</p>
+    </div>
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/713jIoMO3UL._SY522_.jpg">
+      <h4>Sapiens</h4><p>Yuval Noah Harari</p>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

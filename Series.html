@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BookVerse | Trending & Coming Soon</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Crimson+Pro:wght@300;400;500&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #f5f0ff;
+  --card: #faf7ff;
+  --ink: #1a1030;
+  --purple: #6b3fa0;
+  --purple-dark: #52237d;
+  --lavender: #a78bdc;
+  --muted: #7a5fa8;
+  --line: #cdb8f0;
+  --soft: #ebe3fa;
+}
+
+html, body { overflow-y: scroll; scrollbar-width: none; -ms-overflow-style: none; }
+body::-webkit-scrollbar { display: none; }
+
+body {
+  margin: 0;
+  font-family: 'Crimson Pro', serif;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse at 15% 40%, rgba(167,139,220,0.13) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 10%, rgba(107,63,160,0.09) 0%, transparent 50%);
+  color: var(--ink);
+}
+
+/* HEADER */
+.top-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 48px;
+  background: var(--purple);
+  box-shadow: 0 2px 16px rgba(107,63,160,0.18);
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: white;
+}
+
+nav { background: transparent; }
+nav a {
+  color: rgba(255,255,255,0.88);
+  margin-left: 24px;
+  font-family: 'Crimson Pro', serif;
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+nav a:hover { color: #e0ccff; }
+
+/* SECTIONS */
+section {
+  background: var(--card);
+  padding: 32px 36px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  max-width: 1200px;
+  margin: 32px auto;
+  box-shadow: 0 4px 24px rgba(107,63,160,0.07);
+}
+
+section h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  color: var(--purple);
+  margin-bottom: 22px;
+  letter-spacing: 0.03em;
+}
+
+/* BOOKS ROW */
+.books {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+  padding-bottom: 8px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.books::-webkit-scrollbar { display: none; }
+
+/* BOOK CARD */
+.book {
+  flex: 0 0 180px;
+  width: 180px;
+  padding: 16px 14px;
+  background: var(--bg);
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  white-space: normal;
+  position: relative;
+}
+
+.book:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(107,63,160,0.18);
+  border-color: var(--lavender);
+}
+
+.book img {
+  width: 130px;
+  height: 195px;
+  object-fit: cover;
+  display: block;
+  margin: 0 auto;
+  border-radius: 6px;
+}
+
+.book h4 {
+  margin: 12px 0 5px;
+  font-family: 'Crimson Pro', serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.book p {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+/* COMING SOON BADGE */
+.badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: var(--purple);
+  color: white;
+  font-family: 'Crimson Pro', serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+
+/* RELEASE DATE */
+.release-date {
+  font-size: 0.78rem;
+  color: var(--lavender);
+  font-weight: 500;
+  margin-top: 4px;
+  letter-spacing: 0.05em;
+}
+
+.series-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  color: var(--muted);
+  margin: 22px 0 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+}
+.series-title:first-of-type { margin-top: 4px; }
+</style>
+</head>
+<body>
+
+<header class="top-header">
+  <div class="logo">BookVerse</div>
+  <nav>
+    <a href="index.html">Login</a>
+    <a href="genres.html">Genres</a>
+    <a href="Series.html">Series</a>
+    <a href="popular.html">Popular</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<!-- COMING SOON -->
+<section>
+  <h2>📅 Coming Soon</h2>
+  <div class="books">
+    <div class="book">
+       <span class="badge">Coming Soon</span>
+      <img src="https://m.media-amazon.com/images/I/41Qi3KZU1eL._SY445_SX342_QL70_FMwebp_.jpg">
+      <h4>King of Gluttony</h4><p>Ana Huang</p>
+    </div>
+    <div class="book">
+      <span class="badge">Coming Soon</span>
+      <img src="https://m.media-amazon.com/images/I/9101MLPcFTL._AC_UY436_FMwebp_QL65_.jpg">
+      <h4>Onyx Storm</h4><p>Rebecca Yarros</p><p class="release-date">Jan 2026</p>
+    </div>
+    <div class="book">
+      <span class="badge">Coming Soon</span>
+      <img src="https://m.media-amazon.com/images/I/917RiIYg-CL._AC_UY436_FMwebp_QL65_.jpg">
+      <h4>A Court of Silver Flames 2</h4><p>Sarah J. Maas</p><p class="release-date">Mar 2026</p>
+    </div>
+    <div class="book">
+      <span class="badge">Coming Soon</span>
+      <img src="https://m.media-amazon.com/images/I/910Z+QNd2FL._AC_UY436_FMwebp_QL65_.jpg">
+      <h4>Powerless: Book 3</h4><p>Lauren Roberts</p><p class="release-date">May 2026</p>
+    </div>
+    <div class="book">
+      <span class="badge">Coming Soon</span>
+      <img src="https://m.media-amazon.com/images/I/61gKRR1JXcL._AC_UY436_FMwebp_QL65_.jpg">
+      <h4>The Stolen Heir 3</h4><p>Holly Black</p><p class="release-date">Jun 2026</p>
+    </div>
+    <div class="book">
+      <span class="badge">Coming Soon</span>
+      <img src="https://m.media-amazon.com/images/I/81uSAgFSpXL._AC_UY436_FMwebp_QL65_.jpg">
+      <h4>Caraval: The Prequel</h4><p>Stephanie Garber</p><p class="release-date">Jul 2026</p>
+    </div>
+    <div class="book">
+      <span class="badge">Coming Soon</span>
+      <img src="https://m.media-amazon.com/images/I/71+gQmRnDwL._AC_UY436_FMwebp_QL65_.jpg">
+      <h4>Iron Flame Sequel</h4><p>Rebecca Yarros</p><p class="release-date">Aug 2026</p>
+    </div>
+    <div class="book">
+      <span class="badge">Coming Soon</span>
+      <img src="https://m.media-amazon.com/images/I/81GU3mtFcyL._AC_UY436_FMwebp_QL65_.jpg">
+      <h4>Ruling Sikthand</h4><p>Victoria Aveline</p><p class="release-date">Feb 2026</p>
+    </div>
+  </div>
+</section>
+
+<!-- TRENDING -->
+<section>
+  <h2>🔥 New &amp; Trending Releases</h2>
+  <div class="books">
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/81Oau5BsZeL._AC_UY436_FMwebp_QL65_.jpg">
+      <h4>Great Big Beautiful Life</h4><p>Emily Henry</p>
+    </div>
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/91DPflqahZL._SY522_.jpg">
+      <h4>Coldwire</h4><p>Chloe Gong</p>
+    </div>
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/61NXr4Lw1bL._SY522_.jpg">
+      <h4>Sunrise on the Reaping</h4><p>Suzanne Collins</p>
+    </div>
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/81dHhoARp9L._SY522_.jpg">
+      <h4>The Secret of Secrets</h4><p>Dan Brown</p>
+    </div>
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/81d6TmyypkL._SY522_.jpg">
+      <h4>Good People</h4><p>Patmeena Sabit</p>
+    </div>
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/91qHSGC1RkL._SY522_.jpg">
+      <h4>Empire of the Damned</h4><p>Jay Kristoff</p>
+    </div>
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/51DuFj1rEoL._SY445_SX342_QL70_FMwebp_.jpg">
+      <h4>Son of Nobody</h4><p>Yann Martel</p>
+    </div>
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/71F45S4ZzTL._SY522_.jpg">
+      <h4>Eleanor Oliphant is Completely Fine</h4><p>Gail Honeyman</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERIES -->
+<section>
+  <h2>📚 Series</h2>
+ 
+    <h3 class="series-title">King of Sins — Ana Huang</h3>
+  <div class="books">
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/61LkGj5Hs5L._SY522_.jpg">
+      <h4>King of Wrath</h4><p>Ana Huang</p><p class="release-date">Book 1</p>
+    </div>
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/81Ojvvo0+RL._SY522_.jpg">
+      <h4>King of Pride</h4><p>Ana Huang</p><p class="release-date">Book 2</p>
+    </div>
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/81sdugJIrOL._SY522_.jpg">
+      <h4>King of Greed</h4><p>Ana Huang</p><p class="release-date">Book 3</p>
+    </div>
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/81xVpyjUC0L._AC_UY436_FMwebp_QL65_.jpg">
+      <h4>King of Sloth</h4><p>Ana Huang</p><p class="release-date">Book 4</p>
+    </div>
+     <div class="book">
+      <img src="https://m.media-amazon.com/images/I/81yU8BuA75L._SY522_.jpg">
+      <h4>King of Envy</h4><p>Ana Huang</p><p class="release-date">Book 5</p>
+    </div>
+  </div>
+
+  <h3 class="series-title">Twisted Series — Ana Huang</h3>
+  <div class="books">
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/41ZHywPHUaL._SY445_SX342_FMwebp_.jpg">
+      <h4>Twisted Love</h4><p>Ana Huang</p><p class="release-date">Book 1</p>
+    </div>
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/71pLR3Iy50L._SY522_.jpg">
+      <h4>Twisted Games</h4><p>Ana Huang</p><p class="release-date">Book 2</p>
+    </div>
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/419ZyWIGxiL._SY445_SX342_FMwebp_.jpg">
+      <h4>Twisted Hate</h4><p>Ana Huang</p><p class="release-date">Book 3</p>
+    </div>
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/71jYp3aIf9L._SY522_.jpg">
+      <h4>Twisted Lies</h4><p>Ana Huang</p><p class="release-date">Book 4</p>
+    </div>
+  </div>
+
+
+  <h3 class="series-title">A Good Girl's Guide to Murder — Holly Jackson</h3>
+  <div class="books">
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/51sFSeXJxwL._SY445_SX342_FMwebp_.jpg">
+      <h4>A Good Girl's Guide to Murder</h4><p>Holly Jackson</p><p class="release-date">Book 1</p>
+    </div>
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/81ZHhEUzovL._SY522_.jpg">
+      <h4>Good Girl, Bad Blood</h4><p>Holly Jackson</p><p class="release-date">Book 2</p>
+    </div>
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/810pVhEvANL._AC_UY436_FMwebp_QL65_.jpg">
+      <h4>As Good as Dead</h4><p>Holly Jackson</p><p class="release-date">Book 3</p>
+    </div>
+  </div>
+
+  <h3 class="series-title">Folk of the Air — Holly Black</h3>
+  <div class="books">
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/41yZ-FAhO0L._SY445_SX342_FMwebp_.jpg">
+      <h4>The Cruel Prince</h4><p>Holly Black</p><p class="release-date">Book 1</p>
+    </div>
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/91FkDtHiFoL._AC_UY436_FMwebp_QL65_.jpg">
+      <h4>The Wicked King</h4><p>Holly Black</p><p class="release-date">Book 2</p>
+    </div>
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/718ZAnHUCKL._AC_UY436_FMwebp_QL65_.jpg">
+      <h4>The Queen of Nothing</h4><p>Holly Black</p><p class="release-date">Book 3</p>
+    </div>
+  </div>
+
+  <h3 class="series-title">Once Upon a Broken Heart — Stephanie Garber</h3>
+  <div class="books">
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/714SOZGWldL._SY522_.jpg">
+      <h4>Once Upon a Broken Heart</h4><p>Stephanie Garber</p><p class="release-date">Book 1</p>
+    </div>
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/71hkRHztXLL._AC_UY436_FMwebp_QL65_.jpg">
+      <h4>The Ballad of Never After</h4><p>Stephanie Garber</p><p class="release-date">Book 2</p>
+    </div>
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/91vILzEfMEL._AC_UY436_FMwebp_QL65_.jpg">
+      <h4>A Curse for True Love</h4><p>Stephanie Garber</p><p class="release-date">Book 3</p>
+    </div>
+  </div>
+
+  <h3 class="series-title">A Court of Thorns and Roses — Sarah J. Maas</h3>
+<div class="books">
+  <div class="book">
+    <img src="https://images-eu.ssl-images-amazon.com/images/I/71bt4+-9YfL._AC_UL330_SR330,330_.jpg">
+    <h4>A Court of Thorns and Roses</h4>
+    <p>Sarah J. Maas</p>
+    <p class="release-date">Book 1</p>
+  </div>
+  <div class="book">
+    <img src="https://images-eu.ssl-images-amazon.com/images/I/81o5OoCzRUL._AC_UL330_SR330,330_.jpg">
+    <h4>A Court of Mist and Fury</h4>
+    <p>Sarah J. Maas</p>
+    <p class="release-date">Book 2</p>
+  </div>
+  <div class="book">
+    <img src="https://images-eu.ssl-images-amazon.com/images/I/81x57yTWFqL._AC_UL330_SR330,330_.jpg">
+    <h4>A Court of Wings and Ruin</h4>
+    <p>Sarah J. Maas</p>
+    <p class="release-date">Book 3</p>
+  </div>
+  <div class="book">
+    <img src="https://images-eu.ssl-images-amazon.com/images/I/817QDDwMqqL._AC_UL330_SR330,330_.jpg">
+    <h4>A Court of Frost and Starlight</h4>
+    <p>Sarah J. Maas</p>
+    <p class="release-date">Book 4</p>
+  </div>
+  <div class="book">
+    <img src="https://images-eu.ssl-images-amazon.com/images/I/91E4aDzo8xL._AC_UL330_SR330,330_.jpg">
+    <h4>A Court of Silver Flames</h4>
+    <p>Sarah J. Maas</p>
+    <p class="release-date">Book 5</p>
+  </div>
+</div>
+
+  <h3 class="series-title">DarkVerse — RuNyx</h3>
+  <div class="books">
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/414ruRPbqjL._SY445_SX342_FMwebp_.jpg">
+      <h4>The Predator</h4><p>RuNyx</p><p class="release-date">Book 1</p>
+    </div>
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/61cVyjNvwiL._SY522_.jpg">
+      <h4>The Reaper</h4><p>RuNyx</p><p class="release-date">Book 2</p>
+    </div>
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/71kF5asZ9XL._SY522_.jpg">
+      <h4>The Emperor</h4><p>RuNyx</p><p class="release-date">Book 3</p>
+    </div>
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/71ItJQ78ujL._SL1500_.jpg">
+      <h4>The Annihilator</h4><p>RuNyx</p><p class="release-date">Book 4</p>
+    </div>
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/71EqMHSKsfL._SL1500_.jpg">
+      <h4>The Finisher</h4><p>RuNyx</p><p class="release-date">Book 5</p>
+    </div>
+     <div class="book">
+      <img src="https://m.media-amazon.com/images/I/61VuN03+emL._SL1500_.jpg">
+      <h4>The Syndicator</h4><p>RuNyx</p><p class="release-date">Book 6</p>
+    </div>
+  </div>
+
+  <h3 class="series-title">Shatter Me — Tahereh Mafi</h3>
+  <div class="books">
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/51C1maJHIKL._SY445_SX342_FMwebp_.jpg">
+      <h4>Shatter Me</h4><p>Tahereh Mafi</p><p class="release-date">Book 1</p>
+    </div>
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/51DOKmjVdEL._SY445_SX342_FMwebp_.jpg">
+      <h4>Unravel Me</h4><p>Tahereh Mafi</p><p class="release-date">Book 2</p>
+    </div>
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/41I0QIn2NFL._SY445_SX342_QL70_FMwebp_.jpg">
+      <h4>Fracture Me</h4><p>Tahereh Mafi</p><p class="release-date">Book 2.5</p>
+    </div>
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/516fKj-OYuL._SY445_SX342_FMwebp_.jpg">
+      <h4>Ignite Me</h4><p>Tahereh Mafi</p><p class="release-date">Book 3</p>
+    </div>
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/71udmZzkR-L._SY522_.jpg">
+      <h4>Restore Me</h4><p>Tahereh Mafi</p><p class="release-date">Book 4</p>
+    </div>
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/81CfsrWRBaL._SY522_.jpg">
+      <h4>Shadow Me</h4><p>Tahereh Mafi</p><p class="release-date">Book 4.5</p>
+    </div>
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/51FmE66hY9L._SY445_SX342_FMwebp_.jpg">
+      <h4>Defy Me</h4><p>Tahereh Mafi</p><p class="release-date">Book 5</p>
+    </div>
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/51Brka6WVuL._SY445_SX342_QL70_FMwebp_.jpg">
+      <h4>Reveal Me</h4><p>Tahereh Mafi</p><p class="release-date">Book 5.5</p>
+    </div>
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/714Pnja0JyL._SY522_.jpg">
+      <h4>Imagine Me</h4><p>Tahereh Mafi</p><p class="release-date">Book 6</p>
+    </div>
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/51lO2jML7iL._SY445_SX342_QL70_FMwebp_.jpg">
+      <h4>Believe Me</h4><p>Tahereh Mafi</p><p class="release-date">Book 6.6</p>
+    </div>
+  </div>
+
+   <h3 class="series-title">Harry Potter — J.K. Rowling</h3>
+  <div class="books">
+    <div class="book">
+      <img src="https://images-eu.ssl-images-amazon.com/images/I/81q77Q39nEL._AC_UL330_SR330,330_.jpg">
+      <h4>Philosopher's Stone</h4><p>J.K. Rowling</p><p class="release-date">Book 1</p>
+    </div>
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/818umIdoruL._SY522_.jpg">
+      <h4>Chamber of Secrets</h4><p>J.K. Rowling</p><p class="release-date">Book 2</p>
+    </div>
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/81NQA1BDlnL._AC_UY436_FMwebp_QL65_.jpg">
+      <h4>Prisoner of Azkaban</h4><p>J.K. Rowling</p><p class="release-date">Book 3</p>
+    </div>
+    <div class="book">
+      <img src="https://images-eu.ssl-images-amazon.com/images/I/81zeKRGCPpL._AC_UL330_SR330,330_.jpg">
+      <h4>Goblet of Fire</h4><p>J.K. Rowling</p><p class="release-date">Book 4</p>
+    </div>
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/81Budsu1XBL._AC_UY436_FMwebp_QL65_.jpg">
+      <h4>Order of the Phoenix</h4><p>J.K. Rowling</p><p class="release-date">Book 5</p>
+    </div>
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/81DN1723hUL._AC_UY436_FMwebp_QL65_.jpg">
+      <h4>Half-Blood Prince</h4><p>J.K. Rowling</p><p class="release-date">Book 6</p>
+    </div>
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/81aCMT1zKtL._AC_UY436_FMwebp_QL65_.jpg">
+      <h4>Deathly Hallows</h4><p>J.K. Rowling</p><p class="release-date">Book 7</p>
+    </div>
+  </div>
+
+</section>
+
+</body>
+</html>

@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>BookVerse | Library</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Crimson+Pro:wght@300;400;500&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #f5f0ff;
+  --card: #faf7ff;
+  --ink: #1a1030;
+  --purple: #6b3fa0;
+  --purple-dark: #52237d;
+  --lavender: #a78bdc;
+  --muted: #7a5fa8;
+  --line: #cdb8f0;
+  --soft: #ebe3fa;
+}
+
+html, body { overflow-y: scroll; scrollbar-width: none; -ms-overflow-style: none; }
+body::-webkit-scrollbar { display: none; }
+
+body {
+  margin: 0;
+  font-family: 'Crimson Pro', serif;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse at 15% 40%, rgba(167,139,220,0.13) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 10%, rgba(107,63,160,0.09) 0%, transparent 50%);
+  color: var(--ink);
+}
+
+.hero {
+  background-image: url("https://i.pinimg.com/736x/06/70/c0/0670c038502df7edf5987211a050502f.jpg");
+  background-size: cover;
+  background-position: center;
+  min-height: 65vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(26,16,48,0.55) 0%, rgba(107,63,160,0.35) 60%, rgba(245,240,255,0.15) 100%);
+  pointer-events: none;
+}
+
+.top-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 48px;
+  background: transparent;
+  position: relative;
+  z-index: 2;
+}
+.logo { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; letter-spacing: 0.06em; color: white; }
+nav { background: transparent; }
+nav a { color: rgba(255,255,255,0.88); margin-left: 24px; font-family: 'Crimson Pro', serif; font-size: 0.95rem; font-weight: 500; letter-spacing: 0.08em; text-decoration: none; text-transform: uppercase; transition: color 0.2s; }
+nav a:hover { color: #e0ccff; }
+
+.hero-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  padding-bottom: 2rem;
+}
+.library-title { font-family: 'Playfair Display', serif; font-size: 3.2rem; font-weight: 700; color: white; letter-spacing: 0.04em; margin-bottom: 1.4rem; text-shadow: 0 2px 20px rgba(26,16,48,0.5); }
+
+.search-box { width: 100%; display: flex; justify-content: center; }
+.search-box input {
+  width: min(580px, 85vw);
+  padding: 14px 28px;
+  font-family: 'Crimson Pro', serif;
+  font-size: 1.05rem;
+  border-radius: 50px;
+  border: 1.5px solid rgba(255,255,255,0.4);
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+  color: white;
+  outline: none;
+  transition: border-color 0.25s, background 0.25s;
+}
+.search-box input::placeholder { color: rgba(255,255,255,0.65); }
+.search-box input:focus { border-color: rgba(255,255,255,0.75); background: rgba(255,255,255,0.22); }
+
+#search-results { max-width: 1200px; margin: 30px auto; padding: 0 24px }
+#search-results h2 { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--purple); margin-bottom: 16px; }
+
+section {
+  background: var(--card);
+  padding: 28px 32px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  max-width: 1200px;
+  margin: 28px auto;
+  box-shadow: 0 4px 24px rgba(107,63,160,0.07);
+}
+section h2 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--purple); margin-bottom: 18px; }
+
+.genres { display: flex; flex-wrap: wrap; gap: 12px; }
+.genre-btn {
+  background: var(--soft);
+  color: var(--purple);
+  padding: 9px 20px;
+  border-radius: 50px;
+  font-family: 'Crimson Pro', serif;
+  font-size: 1.2rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  border: 1px solid var(--line);
+  transition: all 0.22s ease;
+  cursor: pointer;
+}
+.genre-btn:hover { background: var(--purple); color: white; border-color: var(--purple); box-shadow: 0 4px 14px rgba(107,63,160,0.25); transform: translateY(-1px); }
+.genre-btn.active { background: var(--purple); color: white; border-color: var(--purple); }
+
+.genre-results { max-width: 1200px; margin: 0 auto 28px; padding: 0 ; }
+.genre-books { display: none; background: var(--card); border-radius: 12px; border: 1px solid var(--line); padding: 24px 28px; margin-bottom: 20px; box-shadow: 0 4px 24px rgba(107,63,160,0.07); }
+.genre-books h3 { font-family: 'Playfair Display', serif; font-size: 1.25rem; color: var(--purple); margin-bottom: 18px; }
+
+.books-row { display: flex; flex-direction: row; gap: 18px; overflow-x: auto; overflow-y: hidden; white-space: nowrap; padding-bottom: 8px; scrollbar-width: none; -ms-overflow-style: none; }
+.books-row::-webkit-scrollbar { display: none; }
+
+.book {
+  flex: 0 0 200px;
+  width: 200px;
+  padding: 16px 14px;
+  background: var(--bg);
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  white-space: normal;
+}
+.book:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(107,63,160,0.18); border-color: var(--lavender); }
+.book img { width: 140px; height: 210px; object-fit: cover; display: block; margin: 0 auto; border-radius: 4px; }
+.book h4 { margin: 12px 0 5px; font-family: 'Crimson Pro', serif; font-size: 1.05rem; font-weight: 600; color: var(--ink); line-height: 1.3; }
+.book p { font-size: 0.92rem; color: var(--muted); } 
+
+#book-details {
+  max-width: 1100px;
+  margin: 32px auto;
+  padding: 32px 40px;
+  background: var(--card);
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  box-shadow: 0 4px 30px rgba(107,63,160,0.1);
+}
+#book-details h1 { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--ink); margin-bottom: 6px; }
+#book-details h3 { font-family: 'Crimson Pro', serif; font-size: 1.1rem; color: var(--muted); font-weight: 400; margin-bottom: 16px; }
+#detail-desc { font-size: 1.05rem; color: var(--ink); line-height: 1.75; white-space: pre-wrap; }
+#detail-img { width: 220px; border-radius: 10px; box-shadow: 0 8px 28px rgba(107,63,160,0.2); flex-shrink: 0; }
+
+.home-btn {
+  display: inline-block;
+  padding: 11px 32px;
+  background: var(--purple);
+  color: white;
+  border-radius: 50px;
+  border: none;
+  font-family: 'Crimson Pro', serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.22s, transform 0.15s, box-shadow 0.2s;
+}
+.home-btn:hover { background: var(--purple-dark); transform: translateY(-1px); box-shadow: 0 6px 18px rgba(107,63,160,0.3); }
+.home-btn:active { transform: translateY(0); }
+</style>
+</head>
+<body class="genres-page">
+
+<div class="hero">
+  <header class="top-header">
+    <div class="logo">BookVerse</div>
+    <nav>
+      <a href="index.html">Login</a>
+      <a href="genres.html">Genres</a>
+      <a href="Series.html">Series</a>
+      <a href="popular.html">Popular</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+  <div class="hero-content">
+    <h1 class="library-title">My Library</h1>
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search books..." onkeyup="searchBooks()">
+    </div>
+  </div>
+</div>
+
+<div id="search-results" style="display:none;">
+  <h2>Search Results</h2>
+  <div class="books-row" id="result-row"></div>
+</div>
+
+<section>
+  <h2>Browse by Genre</h2>
+  <div class="genres">
+    <a href="#" class="genre-btn" onclick="toggleGenre('Fiction'); return false;">Fiction</a>
+    <a href="#" class="genre-btn" onclick="toggleGenre('nonfiction'); return false;">Non-Fiction</a>
+    <a href="#" class="genre-btn" onclick="toggleGenre('Fantasy'); return false;">Fantasy</a>
+    <a href="#" class="genre-btn" onclick="toggleGenre('Thriller'); return false;">Thriller</a>
+    <a href="#" class="genre-btn" onclick="toggleGenre('Manga'); return false;">Manga</a>
+    <a href="#" class="genre-btn" onclick="toggleGenre('Science'); return false;">Science</a>
+    <a href="#" class="genre-btn" onclick="toggleGenre('Technology'); return false;">Technology</a>
+    <a href="#" class="genre-btn" onclick="toggleGenre('Biography'); return false;">Biography</a>
+    <a href="#" class="genre-btn" onclick="toggleGenre('History'); return false;">History</a>
+    <a href="#" class="genre-btn" onclick="toggleGenre('Comics'); return false;">Comics</a>
+    <a href="#" class="genre-btn" onclick="toggleGenre('Kids'); return false;">Kids</a>
+    <a href="#" class="genre-btn" onclick="toggleGenre('Horror'); return false;">Horror</a>
+  </div>
+</section>
+
+<!-- BOOK DETAILS VIEW -->
+<div id="book-details" style="display:none;">
+  <button onclick="closeDetails()" class="home-btn">← Back</button>
+  <div style="display:flex; gap:40px; margin-top:30px;">
+    <img id="detail-img">
+    <div>
+      <h1 id="detail-title"></h1>
+      <h3 id="detail-author"></h3>
+      <p id="detail-desc" style="margin-top:16px;"></p>
+    </div>
+  </div>
+</div>
+
+<!-- ALL GENRES -->
+<div class="genre-results">
+
+  <div id="Fiction" class="genre-books">
+    <h3>Fiction Books</h3>
+    <div class="books-row">
+      <div class="book" data-title="the fine print" onclick="openBook('https://m.media-amazon.com/images/I/91umNJwTGML._SY522_.jpg','The Fine Print','Lauren Asher','From the moment you begin The Fine Print, you step into the glamorous yet ruthless world of Dreamland. Rowan Kane is a billionaire visionary obsessed with perfection.\n\nZahra lands her dream job after submitting a brutally honest, drunken proposal. What begins as a professional challenge quickly turns into undeniable chemistry.\n\nThis spicy workplace romance blends ambition, power dynamics, and slow-burn tension.')">
+        <img src="https://m.media-amazon.com/images/I/91umNJwTGML._SY522_.jpg"><h4>The Fine Print</h4><p>Lauren Asher</p></div>
+      <div class="book" data-title="the alchemist" onclick="openBook('https://m.media-amazon.com/images/I/617lxveUjYL._SY522_.jpg','The Alchemist','Paulo Coelho','The Alchemist follows Santiago, a young shepherd who dreams of discovering a hidden treasure.\n\nAlong the way, Santiago learns about destiny, courage, love, and listening to one\'s heart.\n\nThis philosophical fiction is simple yet profound, inspiring readers to trust their dreams.')">
+        <img src="https://m.media-amazon.com/images/I/617lxveUjYL._SY522_.jpg"><h4>The Alchemist</h4><p>Paulo Coelho</p></div>
+      <div class="book" data-title="hunting adeline" onclick="openBook('https://m.media-amazon.com/images/I/61WI2bP3s9L._SY522_.jpg','Hunting Adeline','H. D. Carlton','Adeline is no longer the hunted—she is fighting back.\n\nDark, intense, and deeply disturbing, this sequel dives into trauma, obsession, survival, and twisted love.')">
+        <img src="https://m.media-amazon.com/images/I/61WI2bP3s9L._SY522_.jpg"><h4>Hunting Adeline</h4><p>H. D. Carlton</p></div>
+      <div class="book" data-title="icebreaker" onclick="openBook('https://m.media-amazon.com/images/I/41xddWpVtUL._SY445_SX342_FMwebp_.jpg','Icebreaker','Hannah Grace','Anastasia is a driven figure skater with Olympic dreams. Nate is the hockey team captain.\n\nWhen forced to share training space, rivalry turns into friendship—and then something more.')">
+        <img src="https://m.media-amazon.com/images/I/41xddWpVtUL._SY445_SX342_FMwebp_.jpg"><h4>Icebreaker</h4><p>Hannah Grace</p></div>
+      <div class="book" data-title="shatter me" onclick="openBook('https://m.media-amazon.com/images/I/81VpXyXk4PL._SY522_.jpg','Shatter Me','Tahereh Mafi','Juliette Ferrars has a lethal touch. Her skin is deadly, her power uncontrollable, and her life defined by isolation.\n\nThis dystopian romance is emotional, poetic, and intense—filled with inner conflict, forbidden love, and a journey of self-discovery.')">
+        <img src="https://m.media-amazon.com/images/I/81VpXyXk4PL._SY522_.jpg"><h4>Shatter Me</h4><p>Tahereh Mafi</p></div>
+      <div class="book" data-title="the predator" onclick="openBook('https://m.media-amazon.com/images/I/414ruRPbqjL._SY445_SX342_FMwebp_.jpg','The Predator','RuNyx','Tristan Caine is ruthless, silent, and lethal—a man who rules the criminal underworld with fear.\n\nThe Predator is a dark mafia romance filled with tension, slow-burn attraction, secrets, and power struggles.')">
+        <img src="https://m.media-amazon.com/images/I/414ruRPbqjL._SY445_SX342_FMwebp_.jpg"><h4>The Predator</h4><p>Runyx</p></div>
+      <div class="book" data-title="twisted lies" onclick="openBook('https://m.media-amazon.com/images/I/71jYp3aIf9L._SY522_.jpg','Twisted Lies','Ana Huang','Christian Harper is a powerful, dangerous man who believes emotions are weaknesses.\n\nTwisted Lies is a dark, intense romance filled with possessiveness and emotional vulnerability.')">
+        <img src="https://m.media-amazon.com/images/I/71jYp3aIf9L._SY522_.jpg"><h4>Twisted Lies</h4><p>Ana Huang</p></div>
+      <div class="book" data-title="it ends with us" onclick="openBook('https://m.media-amazon.com/images/I/91CqNElQaKL._SY522_.jpg','It Ends With Us','Colleen Hoover','This heartfelt romance emphasizes growth, emotional maturity, and the courage it takes to start again after heartbreak.')">
+        <img src="https://m.media-amazon.com/images/I/91CqNElQaKL._SY522_.jpg"><h4>It Ends With Us</h4><p>Colleen Hoover</p></div>
+      <div class="book" data-title="better than movies" onclick="openBook('https://m.media-amazon.com/images/I/61ZxWpfWjzL._SY522_.jpg','Better Than the Movies','Lynn Painter','Liz Buxbaum has always believed real life should feel like a rom-com.\n\nAs fake plans turn into real feelings, Liz learns that love doesn\'t always follow a script.')">
+        <img src="https://m.media-amazon.com/images/I/61ZxWpfWjzL._SY522_.jpg"><h4>Better Than Movies</h4><p>Lynn Painter</p></div>
+      <div class="book" data-title="the spanish love deception" onclick="openBook('https://m.media-amazon.com/images/I/41sFlE10-pL._SY445_SX342_FMwebp_.jpg','The Spanish Love Deception','Elena Armas','Catalina Martin desperately needs a date to her sister\'s wedding in Spain. Enter Aaron Blackford—tall, arrogant, and infuriatingly handsome.\n\nPerfect for readers who love enemies-to-lovers and slow-burn tension.')">
+        <img src="https://m.media-amazon.com/images/I/41sFlE10-pL._SY445_SX342_FMwebp_.jpg"><h4>The Spanish Love Deception</h4><p>Elena Armas</p></div>
+      <div class="book" onclick="openBook('https://m.media-amazon.com/images/I/61M7Lpj2MRL._SY522_.jpg','A Thousand Splendid Suns','Khaled Hosseini','Set against war-torn Afghanistan, this novel tells the powerful story of two women whose lives become intertwined through tragedy and survival.\n\nEmotionally intense and deeply moving.')">
+        <img src="https://m.media-amazon.com/images/I/61M7Lpj2MRL._SY522_.jpg"><h4>A Thousand Splendid Suns</h4><p>Khaled Hosseini</p></div>
+      <div class="book" data-title="the striker" onclick="openBook('https://m.media-amazon.com/images/I/81dB5vl0DiL._SY522_.jpg','The Striker','Ana Huang','Asher Donovan is a football legend—talented, arrogant, and fiercely competitive.\n\nThe Striker is a sports romance that blends passion, emotional growth, and vulnerability.')">
+        <img src="https://m.media-amazon.com/images/I/81dB5vl0DiL._SY522_.jpg"><h4>The Striker</h4><p>Ana Huang</p></div>
+      <div class="book" data-title="king of wrath" onclick="openBook('https://m.media-amazon.com/images/I/61LkGj5Hs5L._SY522_.jpg','King of Wrath','Ana Huang','Dante Russo is a powerful billionaire CEO who thrives on control and strategy.\n\nKing of Wrath is a passionate contemporary romance that explores power, vulnerability, and the risk of falling in love.')">
+        <img src="https://m.media-amazon.com/images/I/61LkGj5Hs5L._SY522_.jpg"><h4>King of Wrath</h4><p>Ana Huang</p></div>
+    </div>
+  </div>
+
+  <div id="nonfiction" class="genre-books">
+    <h3>Non-Fiction Books</h3>
+    <div class="books-row">
+      <div class="book" data-title="atomic habits" onclick="openBook('https://m.media-amazon.com/images/I/71g2ednj0JL._SY522_.jpg','Atomic Habits','James Clear','Atomic Habits explains how small, consistent changes lead to remarkable results over time.\n\nJames Clear emphasizes building better systems and habits with four simple laws of behavior change.')"><img src="https://m.media-amazon.com/images/I/71g2ednj0JL._SY522_.jpg"><h4>Atomic Habits</h4><p>James Clear</p></div>
+      <div class="book" data-title="educated" onclick="openBook('https://m.media-amazon.com/images/I/81WojUxbbFL._SY522_.jpg','Educated','Tara Westover','Educated is a powerful memoir about self-education, resilience, and breaking free from restrictive beliefs.\n\nThe book explores family loyalty versus personal growth and the transformative power of education.')"><img src="https://m.media-amazon.com/images/I/81WojUxbbFL._SY522_.jpg"><h4>Educated</h4><p>Tara Westover</p></div>
+      <div class="book" data-title="the power of habit" onclick="openBook('https://m.media-amazon.com/images/I/71aMS2VSfeL._SY522_.jpg','The Power of Habit','Charles Duhigg','The Power of Habit explores how habits work in our daily lives.\n\nCharles Duhigg explains the habit loop—cue, routine, and reward—and shows how understanding it can help change behavior.')"><img src="https://m.media-amazon.com/images/I/71aMS2VSfeL._SY522_.jpg"><h4>The Power of Habit</h4><p>Charles Duhigg</p></div>
+      <div class="book" data-title="into the wild" onclick="openBook('https://m.media-amazon.com/images/I/61BO9xNa45L._SY522_.jpg','Into the Wild','Jon Krakauer','Into the Wild tells the true story of Christopher McCandless, who abandoned society to seek freedom in nature.\n\nThis book examines adventure, isolation, and self-discovery.')"><img src="https://m.media-amazon.com/images/I/61BO9xNa45L._SY522_.jpg"><h4>Into the Wild</h4><p>Jon Krakauer</p></div>
+      <div class="book" data-title="ikigai" onclick="openBook('https://m.media-amazon.com/images/I/81l3rZK4lnL._SY522_.jpg','Ikigai','Héctor García & Francesc Miralles','Ikigai explores the Japanese philosophy of finding purpose in everyday life.\n\nThe book encourages readers to discover their own ikigai—the reason to wake up every morning.')"><img src="https://m.media-amazon.com/images/I/81l3rZK4lnL._SY522_.jpg"><h4>Ikigai</h4><p>Héctor García & Francesc Miralles</p></div>
+      <div class="book" data-title="think straight" onclick="openBook('https://m.media-amazon.com/images/I/71XpkRq0ncL._SY522_.jpg','Think Straight','Darius Foroux','Think Straight focuses on developing clarity of thought in a world full of distractions.\n\nDarius Foroux teaches how to control emotions, stop overthinking, and make better decisions.')"><img src="https://m.media-amazon.com/images/I/71XpkRq0ncL._SY522_.jpg"><h4>Think Straight</h4><p>Darius Foroux</p></div>
+      <div class="book" data-title="deep work" onclick="openBook('https://m.media-amazon.com/images/I/61zt25yYrCL._SY522_.jpg','Deep Work','Cal Newport','Deep Work explains why the ability to focus without distraction is one of the most valuable skills today.\n\nPerfect for students and professionals who want high-quality output.')"><img src="https://m.media-amazon.com/images/I/61zt25yYrCL._SY522_.jpg"><h4>Deep Work</h4><p>Cal Newport</p></div>
+      <div class="book" data-title="collapse" onclick="openBook('https://m.media-amazon.com/images/I/81nRvRM89KL._SY522_.jpg','Collapse','Jared Diamond','Collapse explores why some civilizations survived while others completely failed.\n\nThe book offers powerful lessons about sustainability and responsibility.')"><img src="https://m.media-amazon.com/images/I/81nRvRM89KL._SY522_.jpg"><h4>Collapse</h4><p>Jared Diamond</p></div>
+    </div>
+  </div>
+
+  <div id="Fantasy" class="genre-books">
+    <h3>Fantasy Books</h3>
+    <div class="books-row">
+      <div class="book" onclick="openBook('https://m.media-amazon.com/images/I/81TDiLmks2L._SY522_.jpg','Powerless','Lauren Roberts','In a world divided between the powerful and the powerless, Paedyn Gray survives by blending in.\n\nPowerless is a high-stakes fantasy filled with forbidden romance, danger, and deception.')"><img src="https://m.media-amazon.com/images/I/81TDiLmks2L._SY522_.jpg"><h4>Powerless</h4><p>Lauren Roberts</p></div>
+      <div class="book" onclick="openBook('https://m.media-amazon.com/images/I/41yZ-FAhO0L._SY445_SX342_FMwebp_.jpg','The Cruel Prince','Holly Black','Jude Duarte was stolen away to the dangerous world of Faerie as a child.\n\nA dark fantasy about ambition, manipulation, and choosing power over fear.')"><img src="https://m.media-amazon.com/images/I/41yZ-FAhO0L._SY445_SX342_FMwebp_.jpg"><h4>The Cruel Prince</h4><p>Holly Black</p></div>
+      <div class="book" onclick="openBook('https://m.media-amazon.com/images/I/91xBRNN9AuL._SY522_.jpg','Fourth Wing','Rebecca Yarros','Violet Sorrengail was meant to live a quiet life—until she\'s forced into a brutal dragon rider academy.\n\nFourth Wing is an intense fantasy romance packed with dragons, war, betrayal, and a love that could cost everything.')"><img src="https://m.media-amazon.com/images/I/91xBRNN9AuL._SY522_.jpg"><h4>Fourth Wing</h4><p>Rebecca Yarros</p></div>
+      <div class="book" onclick="openBook('https://m.media-amazon.com/images/I/51ct7JFPfiL._SY445_SX342_FMwebp_.jpg','Caraval','Stephanie Garber','Scarlett receives an invitation to Caraval, a legendary magical game.\n\nA magical, atmospheric fantasy about love, obsession, and hidden truths.')"><img src="https://m.media-amazon.com/images/I/51ct7JFPfiL._SY445_SX342_FMwebp_.jpg"><h4>Caraval</h4><p>Stephanie Garber</p></div>
+      <div class="book" onclick="openBook('https://m.media-amazon.com/images/I/71bt4+-9YfL._SY522_.jpg','A Court of Thorns and Roses','Sarah J. Maas','Feyre Archeron kills a wolf in the woods—only to discover it was a faerie in disguise.\n\nThis fantasy blends romance, danger, and myth into an epic story of survival and sacrifice.')"><img src="https://m.media-amazon.com/images/I/71bt4+-9YfL._SY522_.jpg"><h4>A Court of Thorns and Roses</h4><p>Sarah J. Maas</p></div>
+      <div class="book" onclick="openBook('https://m.media-amazon.com/images/I/714SOZGWldL._SY522_.jpg','Once Upon a Broken Heart','Stephanie Garber','Evangelina Fox makes a dangerous deal with the Prince of Hearts.\n\nA fantasy romance filled with curses, destiny, and love that demands a terrible price.')"><img src="https://m.media-amazon.com/images/I/714SOZGWldL._SY522_.jpg"><h4>Once Upon a Broken Heart</h4><p>Stephanie Garber</p></div>
+      <div class="book" onclick="openBook('https://m.media-amazon.com/images/I/81BhKoQowbL._SY522_.jpg','Throne of Glass','Sarah J. Maas','Celaena Sardothien is a deadly assassin summoned to compete for her freedom.\n\nAn epic fantasy of power, rebellion, and a girl destined for more than survival.')"><img src="https://m.media-amazon.com/images/I/81BhKoQowbL._SY522_.jpg"><h4>Throne of Glass</h4><p>Sarah J. Maas</p></div>
+      <div class="book" onclick="openBook('https://m.media-amazon.com/images/I/611iKJa7a-L._SY522_.jpg','The Name of the Wind','Patrick Rothfuss','Kvothe is a legend, a magician, and a murderer—now telling his own story.\n\nA rich, lyrical fantasy about storytelling, ambition, and the cost of greatness.')"><img src="https://m.media-amazon.com/images/I/611iKJa7a-L._SY522_.jpg"><h4>The Name of the Wind</h4><p>Patrick Rothfuss</p></div>
+    </div>
+  </div>
+
+  <div id="Thriller" class="genre-books">
+    <h3>Thriller Books</h3>
+    <div class="books-row">
+      <div class="book" onclick="openBook('https://m.media-amazon.com/images/I/61bLUqwvv6L._SY522_.jpg','The Girl in Room 105','Chetan Bhagat','This mystery thriller follows Keshav, still obsessed with his ex-girlfriend Zara—until she is found murdered.\n\nThe story dives into obsession, religion, identity, and hidden truths.')"><img src="https://m.media-amazon.com/images/I/61bLUqwvv6L._SY522_.jpg"><h4>The Girl in Room 105</h4><p>Chetan Bhagat</p></div>
+      <div class="book" onclick="openBook('https://m.media-amazon.com/images/I/5177eLEs+YL._SY445_SX342_FMwebp_.jpg','The Silent Patient','Alex Michaelides','Alicia Berenson shoots her husband and then stops speaking entirely.\n\nThis psychological thriller is packed with suspense, obsession, and a shocking twist.')"><img src="https://m.media-amazon.com/images/I/5177eLEs+YL._SY445_SX342_FMwebp_.jpg"><h4>The Silent Patient</h4><p>Alex Michaelides</p></div>
+      <div class="book" onclick="openBook('https://m.media-amazon.com/images/I/71z-hBqK3ML._SY522_.jpg','Haunting Adeline','H. D. Carlton','Haunting Adeline continues Adeline\'s dark journey.\n\nThis book explores trauma, resilience, revenge, and obsessive love.')"><img src="https://m.media-amazon.com/images/I/71z-hBqK3ML._SY522_.jpg"><h4>Haunting Adeline</h4><p>H. D. Carlton</p></div>
+      <div class="book" onclick="openBook('https://m.media-amazon.com/images/I/51B5Njjh36L._SY445_SX342_FMwebp_.jpg','Verity','Colleen Hoover','Lowen Ashleigh discovers a disturbing manuscript revealing dark secrets about Verity Crawford\'s life.\n\nA chilling, mind-bending story filled with twists.')"><img src="https://m.media-amazon.com/images/I/51B5Njjh36L._SY445_SX342_FMwebp_.jpg"><h4>Verity</h4><p>Colleen Hoover</p></div>
+      <div class="book" onclick="openBook(
+'https://m.media-amazon.com/images/I/51sFSeXJxwL._SY445_SX342_FMwebp_.jpg',
+'A Good Girl\'s Guide to Murder',
+'Holly Jackson',
+'Pippa Fitz-Amobi investigates a closed murder case for her school project.\n\nWhat starts as curiosity turns into a dangerous search for truth filled with secrets and lies.'
+)">
+  <img src="https://m.media-amazon.com/images/I/51sFSeXJxwL._SY445_SX342_FMwebp_.jpg">
+  <h4>A Good Girl's Guide to Murder</h4>
+  <p>Holly Jackson</p>
+</div>
+
+<div class="book" onclick="openBook(
+'https://m.media-amazon.com/images/I/91LFIMtflHL._SY522_.jpg',
+'The Inheritance Games',
+'Jennifer Lynn Barnes',
+'Avery Grambs inherits a billionaire’s fortune despite having no connection to him.\n\nShe must solve dangerous puzzles while living with heirs who want answers.'
+)">
+  <img src="https://m.media-amazon.com/images/I/91LFIMtflHL._SY522_.jpg">
+  <h4>The Inheritance Games</h4>
+  <p>Jennifer Lynn Barnes</p>
+</div>
+
+<div class="book" onclick="openBook(
+'https://m.media-amazon.com/images/I/71vWnStCnEL._SY522_.jpg',
+'The Girl on the Train',
+'Paula Hawkins',
+'Rachel watches a couple from the train every day until she becomes entangled in a missing-person investigation.\n\nA dark psychological thriller about memory, obsession, and deception.'
+)">
+  <img src="https://m.media-amazon.com/images/I/71vWnStCnEL._SY522_.jpg">
+  <h4>The Girl on the Train</h4>
+  <p>Paula Hawkins</p>
+</div>
+
+<div class="book" onclick="openBook(
+'https://m.media-amazon.com/images/I/41iXHYNcXlL._SY445_SX342_FMwebp_.jpg',
+'Never Lie',
+'Freida McFadden',
+'A newlywed couple is trapped overnight in a remote house hiding deadly secrets.\n\nA fast-paced psychological thriller with shocking twists.'
+)">
+  <img src="https://m.media-amazon.com/images/I/41iXHYNcXlL._SY445_SX342_FMwebp_.jpg">
+  <h4>Never Lie</h4>
+  <p>Freida McFadden</p>
+</div>
+
+<div class="book" onclick="openBook(
+'https://m.media-amazon.com/images/I/81booOkjMCL._SY522_.jpg',
+'The Housemaid\'s Secret',
+'Freida McFadden',
+'Millie returns to uncover terrifying secrets hidden behind locked doors.\n\nA gripping sequel full of manipulation, danger, and unexpected revelations.'
+)">
+  <img src="https://m.media-amazon.com/images/I/81booOkjMCL._SY522_.jpg">
+  <h4>The Housemaid's Secret</h4>
+  <p>Freida McFadden</p>
+</div>
+<div class="book" onclick="openBook(
+'https://m.media-amazon.com/images/I/61Sx28fdUoL._SY522_.jpg',
+'Gone Girl',
+'Gillian Flynn',
+'Nick Dunne becomes the prime suspect when his wife Amy disappears.\n\nA twisted psychological thriller about marriage, lies, and manipulation.'
+)">
+  <img src="https://m.media-amazon.com/images/I/61Sx28fdUoL._SY522_.jpg">
+  <h4>Gone Girl</h4>
+  <p>Gillian Flynn</p>
+</div>
+  </div>
+
+  <div id="Manga" class="genre-books">
+    <h3>Manga Comics</h3>
+    <div class="books-row">
+      <div class="book"><img src="https://m.media-amazon.com/images/I/61T6fom98wL._SY522_.jpg"><h4>Demon Slayer Vol. 1</h4><p>Koyoharu Gotouge</p></div>
+      <div class="book"><img src="https://m.media-amazon.com/images/I/518KKkmd1fL._SY445_SX342_FMwebp_.jpg"><h4>One Piece Vol. 1</h4><p>Eiichiro Oda</p></div>
+      <div class="book"><img src="https://m.media-amazon.com/images/I/51bShjDDygL._SY445_SX342_FMwebp_.jpg"><h4>Horimiya</h4><p>Hero</p></div>
+      <div class="book"><img src="https://m.media-amazon.com/images/I/51Kn13m9r-L._SY445_SX342_FMwebp_.jpg"><h4>Naruto Vol. 1</h4><p>Masashi Kishimoto</p></div>
+      <div class="book"><img src="https://m.media-amazon.com/images/I/41Es4tewXUL._SY445_SX342_FMwebp_.jpg"><h4>Attack on Titan Vol. 1</h4><p>Hajime Isayama</p></div>
+      <div class="book"><img src="https://m.media-amazon.com/images/I/51CcaF9O78L._SY445_SX342_FMwebp_.jpg"><h4>Jujutsu Kaisen</h4><p>Gege Akutami</p></div>
+      <div class="book"><img src="https://m.media-amazon.com/images/I/818gr2Ugm5L._SY522_.jpg"><h4>Blue Spring Ride</h4><p>Io Sakisaka</p></div>
+      <div class="book"><img src="https://m.media-amazon.com/images/I/51EY3GfV3TL._SY445_SX342_FMwebp_.jpg"><h4>A Silent Voice</h4><p>Yoshitoki Oima</p></div>
+      <div class="book"><img src="https://m.media-amazon.com/images/I/81jLS1wCmnL._SY522_.jpg"><h4>Death Note</h4><p>Takeshi Obata</p></div>
+    </div>
+  </div> 
+
+  <div id="Science" class="genre-books">
+    <h3>Science Books</h3>
+    <div class="books-row">
+      <div class="book"><img src="https://m.media-amazon.com/images/I/61fR6OnVBUL._SY522_.jpg"><h4>The Theory of Everything</h4><p>Stephen Hawking</p></div>
+      <div class="book"><img src="https://m.media-amazon.com/images/I/71Eck-ud8AL._SY522_.jpg"><h4>Demon-Haunted World</h4><p>Carl Sagan</p></div>
+      <div class="book"><img src="https://m.media-amazon.com/images/I/81Y-PQhFjuL._SY522_.jpg"><h4>Relativity</h4><p>Albert Einstein</p></div>
+      <div class="book"><img src="https://m.media-amazon.com/images/I/41bfkN7sL7L._SY445_SX342_FMwebp_.jpg"><h4>A Brief History of Intelligence</h4><p>Max Bennett</p></div>
+      <div class="book"><img src="https://m.media-amazon.com/images/I/71Ujf2EFLPL._SY522_.jpg"><h4>Interstellar</h4><p>Avi Loeb</p></div>
+      <div class="book"><img src="https://m.media-amazon.com/images/I/61CXvkfdXlL._SY522_.jpg"><h4>The Selfish Gene</h4><p>Richard Dawkins</p></div>
+      <div class="book"><img src="https://m.media-amazon.com/images/I/71aaFrLCpyL._SY522_.jpg"><h4>Life on the Edge</h4><p>Jim Al-Khalili</p></div>
+    </div>
+  </div>
+
+  <div id="Technology" class="genre-books">
+    <h3>Technology Books</h3>
+    <div class="books-row">
+      <div class="book"><img src="https://m.media-amazon.com/images/I/71tOjwvL0rL._SY522_.jpg"><h4>AI for Everyone</h4><p>Sridhar Seshadri</p></div>
+      <div class="book"><img src="https://m.media-amazon.com/images/I/71wd8CxVCNL._SY522_.jpg"><h4>Generative AI 360°</h4><p>Hitesh Vijay Motwani</p></div>
+      <div class="book"><img src="https://m.media-amazon.com/images/I/51IuoKd36gL._SX342_SY445_FMwebp_.jpg"><h4>Prompt Engineering</h4><p>Eric C Richardson</p></div>
+      <div class="book"><img src="https://m.media-amazon.com/images/I/71LOesgcrUL._SY522_.jpg"><h4>The Innovators</h4><p>Walter Isaacson</p></div>
+      <div class="book"><img src="https://m.media-amazon.com/images/I/61Hc-9h+-XL._SY522_.jpg"><h4>Code: The Hidden Language</h4><p>Charles Petzold</p></div>
+      <div class="book"><img src="https://m.media-amazon.com/images/I/81yXiS6H0WL._SY522_.jpg"><h4>Race After Technology</h4><p>Ruha Benjamin</p></div>
+      <div class="book"><img src="https://m.media-amazon.com/images/I/51n85acA26L._SY522_.jpg"><h4>Atlas of AI</h4><p>Kate Crawford</p></div>
+      <div class="book"><img src="https://m.media-amazon.com/images/I/81oemC+5+VL._SY522_.jpg"><h4>The Coming Wave</h4><p>Mustafa Suleyman</p></div>
+    </div>
+  </div>
+
+  <div id="Biography" class="genre-books">
+    <h3>Biography Books</h3>
+    <div class="books-row">
+      <div class="book"><img src="https://m.media-amazon.com/images/I/61e1nGN2YlL._SY522_.jpg"><h4>The Diary of a Young Girl</h4><p>Anne Frank</p></div>
+      <div class="book"><img src="https://m.media-amazon.com/images/I/91jMa+ndqrL._SY522_.jpg"><h4>Long Walk to Freedom</h4><p>Nelson Mandela</p></div>
+      <div class="book"><img src="https://m.media-amazon.com/images/I/61GRX9YKWOL._SY522_.jpg"><h4>I Am Malala</h4><p>Malala Yousafzai</p></div>
+      <div class="book"><img src="https://m.media-amazon.com/images/I/81Qmo3qTsWL._SY522_.jpg"><h4>The Story of My Experiments</h4><p>Mahatma Gandhi</p></div>
+      <div class="book"><img src="https://m.media-amazon.com/images/I/81dYgjHqDnL._SY522_.jpg"><h4>Nehru: The Invention of India</h4><p>Shashi Tharoor</p></div>
+      <div class="book"><img src="https://m.media-amazon.com/images/I/61Hc-9h+-XL._SY522_.jpg"><h4>Einstein: His Life and Universe</h4><p>Walter Isaacson</p></div>
+      <div class="book"><img src="https://m.media-amazon.com/images/I/61mfK+-UR5L._SY522_.jpg"><h4>Wings of Fire</h4><p>Dr. APJ Abdul Kalam</p></div>
+      <div class="book"><img src="https://m.media-amazon.com/images/I/81LpDI74t2L._SY522_.jpg"><h4>Steve Jobs</h4><p>Walter Isaacson</p></div>
+    </div>
+  </div>
+
+  <div id="History" class="genre-books">
+    <h3>History Books</h3>
+    <div class="books-row">
+      <div class="book"><img src="https://m.media-amazon.com/images/I/713jIoMO3UL._SY522_.jpg"><h4>Sapiens</h4><p>Yuval Noah Harari</p></div>
+      <div class="book"><img src="https://m.media-amazon.com/images/I/81RdveuYXWL._SY522_.jpg"><h4>Guns, Germs and Steel</h4><p>Jared Diamond</p></div>
+      <div class="book"><img src="https://m.media-amazon.com/images/I/71jfeRhTumL._SY522_.jpg"><h4>India After Gandhi</h4><p>Ramachandra Guha</p></div>
+      <div class="book"><img src="https://m.media-amazon.com/images/I/61W2lAkkD1L._SY522_.jpg"><h4>The Discovery of India</h4><p>Jawaharlal Nehru</p></div>
+      <div class="book"><img src="https://m.media-amazon.com/images/I/51UEp1X1VeL._SY445_SX342_FMwebp_.jpg"><h4>An Era of Darkness</h4><p>Shashi Tharoor</p></div>
+      <div class="book"><img src="https://m.media-amazon.com/images/I/71n+dHojC4L._SY522_.jpg"><h4>The Wonder That Was India</h4><p>A.L. Basham</p></div>
+      <div class="book"><img src="https://m.media-amazon.com/images/I/71AICtG2pBL._SY522_.jpg"><h4>The Second World War</h4><p>Antony Beevor</p></div>
+      <div class="book"><img src="https://m.media-amazon.com/images/I/81IFXnlXNKL._SY522_.jpg"><h4>A Short History of Nearly Everything</h4><p>Bill Bryson</p></div>
+    </div>
+  </div>
+
+  <div id="Comics" class="genre-books">
+    <h3>Comic Books</h3>
+    <div class="books-row">
+      <div class="book"><img src="https://m.media-amazon.com/images/I/5169HZg8ytL._SY445_SX342_FMwebp_.jpg"><h4>Batman: The Killing Joke</h4><p>Alan Moore</p></div>
+      <div class="book"><img src="https://m.media-amazon.com/images/I/71mtaLIaERL._SY522_.jpg"><h4>Spider-Man: Life Story</h4><p>Chip Zdarsky</p></div>
+      <div class="book"><img src="https://m.media-amazon.com/images/I/41rp9mflVmL._SY445_SX342_FMwebp_.jpg"><h4>Watchmen</h4><p>Alan Moore</p></div>
+      <div class="book"><img src="https://m.media-amazon.com/images/I/81kBcJXQD4L._SY522_.jpg"><h4>Marvels</h4><p>Kurt Busiek</p></div>
+      <div class="book"><img src="https://m.media-amazon.com/images/I/91c7Qh3jJJL._SY522_.jpg"><h4>Sandman Vol. 1</h4><p>Neil Gaiman</p></div>
+      <div class="book"><img src="https://m.media-amazon.com/images/I/517h+3SR8aL._SY445_SX342_FMwebp_.jpg"><h4>Maus</h4><p>Art Spiegelman</p></div>
+      <div class="book"><img src="https://m.media-amazon.com/images/I/71E1ZRNzM7L._SY522_.jpg"><h4>Persepolis</h4><p>Marjane Satrapi</p></div>
+      <div class="book"><img src="https://m.media-amazon.com/images/I/71RpVnx4EZL._SY522_.jpg"><h4>Dog Man</h4><p>Dav Pilkey</p></div>
+    </div>
+  </div>
+
+  <div id="Kids" class="genre-books">
+    <h3>Kids Books</h3>
+    <div class="books-row">
+      <div class="book"><img src="https://m.media-amazon.com/images/I/51xJY2VxGTL._SY445_SX342_FMwebp_.jpg"><h4>Charlotte's Web</h4><p>E. B. White</p></div>
+      <div class="book"><img src="https://m.media-amazon.com/images/I/91RQyYUPHlL._SY522_.jpg"><h4>Matilda</h4><p>Roald Dahl</p></div>
+      <div class="book"><img src="https://m.media-amazon.com/images/I/51eRYpq2AXL._SY445_SX342_FMwebp_.jpg"><h4>The Cat in the Hat</h4><p>Dr. Seuss</p></div>
+      <div class="book"><img src="https://m.media-amazon.com/images/I/81R2N4PRuUL._SY522_.jpg"><h4>Diary of a Wimpy Kid</h4><p>Jeff Kinney</p></div>
+      <div class="book"><img src="https://m.media-amazon.com/images/I/41xi1aIn+PL._SY445_SX342_FMwebp_.jpg"><h4>Harry Potter and the Philosopher's Stone</h4><p>J. K. Rowling</p></div>
+      <div class="book"><img src="https://m.media-amazon.com/images/I/416bYrTSrhL._SY445_SX342_QL70_FMwebp_.jpg"><h4>The Jungle Book</h4><p>Rudyard Kipling</p></div>
+      <div class="book"><img src="https://m.media-amazon.com/images/I/51hGVt5uLvL._SX342_SY445_FMwebp_.jpg"><h4>Goodnight Moon</h4><p>Margaret Wise Brown</p></div>
+      <div class="book"><img src="https://m.media-amazon.com/images/I/812LGxE94hS._SY522_.jpg"><h4>The Very Hungry Caterpillar</h4><p>Eric Carle</p></div>
+    </div>
+  </div>
+
+  <div id="Horror" class="genre-books">
+  <h3>Horror Books</h3>
+  <div class="books-row">
+    <div class="book">
+      <img src="https://kitabay.com/cdn/shop/files/d134d2e1a3be166cdbfe37281ab62830.jpg?crop=center&height=400&v=1716287229&width=249">
+      <h4>Cell</h4>
+      <p>Stephen King</p>
+    </div>
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/61HWOwXkCiL._AC_UY436_FMwebp_QL65_.jpg">
+      <h4>Breaking Dawn</h4>
+      <p>Stephenie Meyer</p>
+    </div>
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/51G0B7ltksL._SY445_SX342_FMwebp_.jpg">
+      <h4>Pet Sematary</h4>
+      <p>Stephen King</p>
+    </div>
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/61Wy08sa59L._AC_UY436_FMwebp_QL65_.jpg">
+      <h4>Bird Box</h4>
+      <p>Josh Malerman</p>
+    </div>
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/71B8rQ1EFgL._AC_UY436_FMwebp_QL65_.jpg">
+      <h4>Dracula</h4>
+      <p>Bram Stoker</p>
+    </div>
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/81eInA3q66L._SY522_.jpg">
+      <h4>The Exorcist</h4>
+      <p>William Peter Blatty</p>
+    </div>
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/91JWQ95s5NL._SY522_.jpg">
+      <h4>Mexican Gothic</h4>
+      <p>Silvia Moreno-Garcia</p>
+    </div>
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/918Jk1kiojL._SY522_.jpg">
+      <h4>The Fisherman</h4>
+      <p>John Langan</p>
+    </div>
+    <div class="book">
+      <img src="https://m.media-amazon.com/images/I/81zqohMOk-L._AC_UY436_FMwebp_QL65_.jpg">
+      <h4>The Shining</h4>
+      <p>Stephen King</p>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<script>
+function toggleGenre(id) {
+  const all = document.querySelectorAll('.genre-books');
+
+  all.forEach(el => {
+    if (el.id === id) {
+      const isVisible = window.getComputedStyle(el).display === 'block';
+      el.style.display = isVisible ? 'none' : 'block';
+    } else {
+      el.style.display = 'none';
+    }
+  });
+
+  const target = document.getElementById(id);
+  if (target && window.getComputedStyle(target).display === 'block') {
+    setTimeout(() => {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 80);
+  }
+}
+
+function openBook(img, title, author, desc) {
+  document.querySelector('.genre-results').style.display = "none";
+
+  const details = document.getElementById('book-details');
+  details.style.display = "block";
+
+  document.getElementById('detail-img').src = img;
+  document.getElementById('detail-title').innerText = title;
+  document.getElementById('detail-author').innerText = author;
+  document.getElementById('detail-desc').innerText = desc;
+
+  // scroll to book details
+  details.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}
+function closeDetails() {
+  document.getElementById("book-details").style.display = "none";
+  document.querySelector(".genre-results").style.display = "block";
+}
+
+function searchBooks() {
+    const input = document.getElementById("searchInput").value.toLowerCase().trim();
+    const books = document.querySelectorAll(".book");
+    const results = document.getElementById("search-results");
+    const resultRow = document.getElementById("result-row");
+
+    resultRow.innerHTML = "";
+
+    if (input === "") {
+        results.style.display = "none";
+        return;
+    }
+
+   books.forEach(book => {
+        // ✅ SAFE CHECK
+        const title = book.dataset.title ? book.dataset.title.toLowerCase() : "";
+
+        if (title.includes(input)) {
+            resultRow.appendChild(book.cloneNode(true));
+            results.style.display = "block";
+        }
+    });
+}
+</script>
+
+</body>
+</html>

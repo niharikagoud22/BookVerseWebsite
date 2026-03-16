@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BookVerse | Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Crimson+Pro:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #f5f0ff;
+    --parchment: #ebe3fa;
+    --ink: #1a1030;
+    --brown: #6b3fa0;
+    --amber: #a78bdc;
+    --muted: #7a5fa8;
+    --line: #cdb8f0;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--cream);
+    background-image:
+      radial-gradient(ellipse at 20% 50%, rgba(167,139,220,0.13) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(107,63,160,0.09) 0%, transparent 50%),
+      url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%236b3fa0' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    font-family: 'Crimson Pro', serif;
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* ── HEADER ── */
+  .top-header {
+    width: 100%;
+    text-align: center;
+    padding: 2.2rem 1rem 1.8rem;
+    animation: fadeDown 0.7s ease both;
+  }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.6rem;
+    font-weight: 700;
+    color: var(--brown);
+    letter-spacing: 0.04em;
+    line-height: 1;
+  }
+
+  .logo span { color: var(--amber); }
+
+  .top-header h3 {
+    margin-top: 0.5rem;
+    font-family: 'Crimson Pro', serif;
+    font-weight: 300;
+    font-size: 0.92rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ── MAIN CARD ── */
+  .login-card {
+    margin-top: 5vh;
+    width: min(480px, 92vw);
+    background: #faf7ff;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    padding: 3rem 3rem 2.8rem;
+    box-shadow:
+      0 2px 6px rgba(107,63,160,0.07),
+      0 12px 40px rgba(107,63,160,0.11),
+      inset 0 1px 0 rgba(255,255,255,0.9);
+    position: relative;
+    animation: riseUp 0.75s cubic-bezier(0.22,1,0.36,1) 0.15s both;
+  }
+
+  .card-eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--amber);
+    font-weight: 500;
+    margin-bottom: 0.6rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .card-eyebrow::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.85rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+  }
+
+  .card-sub {
+    font-size: 1.05rem;
+    color: var(--muted);
+    font-weight: 300;
+    margin-bottom: 2rem;
+    line-height: 1.5;
+  }
+
+  /* ── INPUT ── */
+  .input-group {
+    margin-bottom: 1.5rem;
+  }
+
+  .input-label {
+    display: block;
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+  }
+
+  .input-group input[type="email"] {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    font-family: 'Crimson Pro', serif;
+    font-size: 1.05rem;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.25s, box-shadow 0.25s;
+  }
+
+  .input-group input[type="email"]::placeholder { color: #c3a8e8; }
+
+  .input-group input[type="email"]:focus {
+    border-color: var(--amber);
+    box-shadow: 0 0 0 3px rgba(167,139,220,0.18);
+  }
+
+  /* ── BUTTON ── */
+  .home-btn {
+    display: block;
+    width: 100%;
+    padding: 0.9rem 1rem;
+    background: var(--brown);
+    color: var(--cream);
+    text-align: center;
+    text-decoration: none;
+    font-family: 'Crimson Pro', serif;
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    border: none;
+    border-radius: 2px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.25s, transform 0.15s;
+  }
+
+  .home-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, transparent 60%);
+  }
+
+  .home-btn:hover {
+    background: #52237d;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(107,63,160,0.3);
+  }
+
+  .home-btn:active { transform: translateY(0); }
+
+  /* ── CARD FOOTER ── */
+  .card-footer {
+    margin-top: 1.8rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--line);
+    text-align: center;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+
+  .card-footer a {
+    color: var(--amber);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .card-footer a:hover { text-decoration: underline; }
+
+  /* ── PAGE FOOTER ── */
+  .page-footer {
+    margin-top: 2.5rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    color: #b39dda;
+    text-transform: uppercase;
+    animation: fadeIn 1s ease 0.6s both;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes riseUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top-header">
+  <div class="logo">Book<span>Verse</span></div>
+  <h3>Explore Knowledge &bull; Discover Stories &bull; Read Freely</h3>
+</header>
+
+<div class="login-card">
+  <h2 class="card-title">Welcome to BookVerse</h2>
+  <p class="card-sub">Enter your email to continue to your library.</p>
+
+  <div class="input-group">
+    <label class="input-label" for="email">Email Address</label>
+    <input type="email" id="email" placeholder="Enter your email">
+  </div>
+
+  <a href="genres.html" class="home-btn">Continue</a>
+
+  <div class="card-footer">
+    New here? <a href="#">Create an account</a>
+  </div>
+</div>
+
+<p class="page-footer">© 2026 BookVerse &mdash; Read without limits</p>
+
+</body>
+</html>
